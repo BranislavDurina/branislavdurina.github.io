@@ -19,7 +19,7 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Branislav Ďurina"><span class="brand-mark">BD</span><span>Branislav Ďurina</span></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#profile">Profil</a><a href="#experience">Erfahrung</a><a href="#projects">Projekte</a><a href="#certificates">Zertifikate</a><a href="#contact">Kontakt</a>
+      <a href="#profile">Profil</a><a href="#experience">Erfahrung</a><a href="#projects">Projekte</a><a href="#certificates">Zertifikate</a><a href="#blog">Blog</a><a href="#contact">Kontakt</a>
       <a href="index.html" lang="sk">SK</a><a href="index-en.html" lang="en">EN</a><a href="index-it.html" lang="it">IT</a>
     </nav>
   </header>
@@ -130,8 +130,22 @@
       </div>
     </section>
 
+    <section id="blog" class="band blog-band" aria-labelledby="blog-title">
+      <div class="section-heading">
+        <p class="eyebrow">Blog</p>
+        <h2 id="blog-title">Notizen aus der Praxis, aus Projekten und Experimenten.</h2>
+      </div>
+      <div class="microfeed-layout">
+        <div id="microfeed" class="microfeed-list" aria-live="polite">
+          <p class="microfeed-status">Beiträge werden geladen…</p>
+        </div>
+        <div id="microfeed-article" class="microfeed-article-panel" hidden></div>
+      </div>
+    </section>
+
     <section id="contact" class="contact-band" aria-labelledby="contact-title"><div><p class="eyebrow">Kontakt</p><h2 id="contact-title">Die besten Gespräche beginnen mit einem konkreten Problem.</h2></div><div class="contact-links"><a href="mailto:branislav.durina@gmail.com">branislav.durina@gmail.com</a><a href="https://www.linkedin.com/in/branislav-durina-622121284/">LinkedIn</a><div class="company-card" aria-label="Unternehmensdaten"><strong>BDScom, s.r.o.</strong><span>Komenského 316/6</span><span>935 32 Kalná nad Hronom, Slowakei</span><span>Firmen-ID: 36841978</span><span>Steuer-ID: 2022458515</span><span>USt-ID: SK2022458515</span></div></div></section>
   </main>
   <footer class="footer"><span>Branislav Ďurina</span><span>Senior Application Developer & AI Architect</span></footer>
+  <script src="microfeed.js" defer></script>
 </body>
 </html>

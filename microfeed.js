@@ -13,7 +13,16 @@
   const articleRoot = document.getElementById("microfeed-article");
   if (!listRoot) return;
 
-  const fmt = new Intl.DateTimeFormat("sk-SK", {
+  const I18N = {
+    sk: { locale: "sk-SK", back: "← Späť na zoznam", postError: "Príspevok sa nepodarilo načítať", loading: "Načítavam príspevky…", empty: "Zatiaľ žiadne publikované príspevky.", listError: "Blog sa nepodarilo načítať" },
+    en: { locale: "en-GB", back: "← Back to list", postError: "Could not load the post", loading: "Loading posts…", empty: "No published posts yet.", listError: "Could not load the blog" },
+    de: { locale: "de-DE", back: "← Zurück zur Liste", postError: "Der Beitrag konnte nicht geladen werden", loading: "Beiträge werden geladen…", empty: "Noch keine veröffentlichten Beiträge.", listError: "Der Blog konnte nicht geladen werden" },
+    it: { locale: "it-IT", back: "← Torna all'elenco", postError: "Impossibile caricare il post", loading: "Caricamento dei post…", empty: "Ancora nessun post pubblicato.", listError: "Impossibile caricare il blog" },
+  };
+  const lang = (document.documentElement.lang || "sk").slice(0, 2).toLowerCase();
+  const T = I18N[lang] || I18N.sk;
+
+  const fmt = new Intl.DateTimeFormat(T.locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -51,7 +60,7 @@
     listRoot.hidden = true;
     articleRoot.hidden = false;
     articleRoot.innerHTML = `
-      <button type="button" class="microfeed-back" id="microfeed-back">← Späť na zoznam</button>
+      <button type="button" class="microfeed-back" id="microfeed-back">${escapeHtml(T.back)}</button>
       <article class="microfeed-detail">
         <header>
           <time datetime="${escapeHtml(post.published_at || "")}">${escapeHtml(date)}</time>
@@ -73,12 +82,12 @@
       const data = await res.json();
       showArticle(data.post);
     } catch (err) {
-      showStatus(`Príspevok sa nepodarilo načítať (${err.message}).`, true);
+      showStatus(`${T.postError} (${err.message}).`, true);
     }
   }
 
   async function loadPosts() {
-    showStatus("Načítavam príspevky…");
+    showStatus(T.loading);
     try {
       const res = await fetch(
         `${CONFIG.baseUrl}/api/v1/${CONFIG.site}/posts?limit=${CONFIG.listLimit}`
@@ -86,7 +95,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data.items?.length) {
-        showStatus("Zatiaľ žiadne publikované príspevky.");
+        showStatus(T.empty);
         return;
       }
       listRoot.innerHTML = data.items
@@ -105,7 +114,7 @@
         btn.addEventListener("click", () => openPost(btn.dataset.slug));
       });
     } catch (err) {
-      showStatus(`Blog sa nepodarilo načítať (${err.message}).`, true);
+      showStatus(`${T.listError} (${err.message}).`, true);
     }
   }
 
